@@ -7,10 +7,10 @@
 
             <h2><a href="{{ site.baseurl }}{{ page.url }}">{{ page.title }}</a></h2>
             {% include post-meta.html %}
-
+            {% if page.image %}<a href="{{ site.baseurl }}{{ page.url }}"><img class="post-excerpt-image" src="{{ page.image | relative_url }}" alt="{{ page.title }}" loading="lazy"></a>{% endif %}
+            <div class="post-abstract">{{ page.abstract | truncatewords: 60 | markdownify }}</div>
           </article>
         </li>
-        <img src="{{ site.url }}/{{ page.img_excerpt }}" alt="Blog image excerpt">
       {% endfor %}
     </ul>
     {% include post-pagination.html %}
@@ -24,7 +24,7 @@
 
             <h2><a href="{{ site.baseurl }}{{ page.url }}">{{ page.title }}</a></h2>
             {% include post-meta.html %}
-            {{ page.excerpt | markdownify | truncatewords: 60 }}
+            {{ page.excerpt | truncatewords: 60 | markdownify }}
 
           </article>
         </li>

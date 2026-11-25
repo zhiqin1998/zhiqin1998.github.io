@@ -1,0 +1,68 @@
+---
+layout: default
+---
+
+{% include site-header.html %}
+
+<main class="main  container">
+
+  <article class="article  article--post  content  typeset  project">
+
+    <header class="project-header">
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p class="project-subtitle">{{ page.description }}</p>{% endif %}
+      {% include post-meta.html %}
+
+      {% if page.project_authors %}
+      <p class="project-authors">
+        {% for author in page.project_authors %}<span>{{ author }}</span>{% endfor %}
+      </p>
+      {% endif %}
+
+      {% if page.institutions %}
+      <p class="project-institutions">
+        {% for institution in page.institutions %}<span><sup>{{ forloop.index }}</sup> {{ institution }}</span>{% endfor %}
+      </p>
+      {% endif %}
+
+      {% if page.venue %}
+      <p class="project-venue">
+        {% if page.venue_link %}<a href="{{ page.venue_link }}" target="_blank">{{ page.venue }}</a>{% else %}{{ page.venue }}{% endif %}
+      </p>
+      {% endif %}
+
+      <p class="project-links">
+        {% if page.main_pdf %}<a class="button" href="{{ page.main_pdf }}" target="_blank">📄 Paper</a>{% endif %}
+        {% if page.main_pdf2 %}<a class="button" href="{{ page.main_pdf2 }}" target="_blank">📄 Paper 2</a>{% endif %}
+        {% if page.supp_pdf %}<a class="button" href="{{ page.supp_pdf }}" target="_blank">📎 Supplementary</a>{% endif %}
+        {% if page.github %}<a class="button" href="{{ page.github }}" target="_blank">💻 GitHub</a>{% endif %}
+        {% if page.arxiv %}<a class="button" href="{{ page.arxiv }}" target="_blank">📝 arXiv</a>{% endif %}
+        {% if page.arxiv2 %}<a class="button" href="{{ page.arxiv2 }}" target="_blank">📝 arXiv 2</a>{% endif %}
+      </p>
+    </header>
+
+    {% if page.abstract %}
+    <hr>
+    <section class="project-abstract">
+      <h2>Abstract</h2>
+      <p>{{ page.abstract }}</p>
+    </section>
+    {% endif %}
+
+    <hr>
+
+    {{ content }}
+
+    {% include post-comments.html %}
+
+  </article>
+
+</main>
+
+{% if page.use_swiper == true %}<script src="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-element-bundle.min.js"></script>{% endif %}
+<script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (window.mediumZoom) mediumZoom("[data-zoomable]", { margin: 24, background: "rgba(0,0,0,.85)" });
+  });
+</script>

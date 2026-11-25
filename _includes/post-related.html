@@ -7,7 +7,7 @@
 
         <h4><a href="{{ site.baseurl }}{{ page.url }}">{{ page.title }}</a></h4>
         {% include post-meta.html %}
-        {{ page.excerpt | markdownify | truncatewords: 20 }}
+        <div class="post-abstract">{{ page.abstract | truncatewords: 20 | markdownify }}</div>
 
       </article>
     </li>

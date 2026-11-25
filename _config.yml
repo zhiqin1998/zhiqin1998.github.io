@@ -41,11 +41,11 @@ remote_theme: daviddarnes/alembic@main
 
 # 3. Gem settings
 paginate: 5 # jekyll-paginate > items per page
-paginate_path: blog/page:num # jekyll-paginate > blog page
+paginate_path: projects/page:num # jekyll-paginate > blog page
 jekyll-mentions: https://twitter.com # jekyll-mentions > service used when @replying
 twitter:
   username: zhiqin1998 # jekyll-seo-tag > Owners twitter username
-author: ZhiQin # jekyll-seo-tag > default author
+author: Zhi Qin # jekyll-seo-tag > default author
 social: # jekyll-seo-tag > social overrides
   name: Zhi Qin Tan # jekyll-seo-tag > real name
   links:  # jekyll-seo-tag > social aliases (sameAs)
@@ -61,16 +61,16 @@ sass:
   style: compressed # Style compression
 permalink: pretty  # Permalink style (/YYYY/MM/DD/page-name/)
 excerpt_separator: <!-- more --> # Marks end of excerpt in posts
-timezone: Europe/London # Timezone for blog posts and alike
+timezone: Asia/Kuala_Lumpur # Timezone for blog posts and alike
 
 # 5. Collections
 collections:
   posts:
-    title: Blog # Needed for Siteleaf
+    title: Projects # Needed for Siteleaf
     output: true
-    description: "" # The post list page content
+    description: "My PhD and hobby projects" # The post list page content
     feature_text: |
-      Coming soon...
+      Welcome to my personal project page
     feature_image: "https://picsum.photos/2560/600?image=866"
 
 # 6. Jekyll collections settings
@@ -103,7 +103,7 @@ url: "https://zqtan.dev" # Site url, also used in jekyll-seo-tag
 baseurl: ""
 repo: "https://github.com/zhiqin1998/zhiqin1998.github.io"
 email: "z.tan@surrey.ac.uk"
-disqus: "zhiqin-github-io" # Blog post comments, uncomment the option and set the site ID from your Disqus account
+# disqus: "zhiqin-github-io" # Blog post comments, uncomment the option and set the site ID from your Disqus account
 google_analytics: 'G-60E9XPCW5S'
 # google_analytics_anonymize_ip: ''
 # service_worker: false # Will turn off the service worker if set to false
@@ -121,8 +121,10 @@ navigation_header:
   url: /resume/
 - title: Publications
   url: /publications/
-- title: Blog
-  url: /blog/
+- title: Projects
+  url: /projects/
+- title: Categories
+  url: /categories/
 
 navigation_footer:
 - title: Zhi Qin Tan
