@@ -1,4 +1,4 @@
 <figure class="project-figure{% if include.class %} {{ include.class }}{% endif %}">
-  <img src="{{ include.path | relative_url }}" alt="{{ include.alt | default: include.caption | default: '' }}" loading="{{ include.loading | default: 'lazy' }}"{% if include.zoomable %} data-zoomable{% endif %}{% if include.max_height %} style="max-height: {{ include.max_height }};"{% endif %}>
+  {% if include.url %}<a href="{{ include.url }}" target="_blank" rel="noopener">{% endif %}<img src="{{ include.path | relative_url }}" alt="{{ include.alt | default: include.caption | default: '' }}" loading="{{ include.loading | default: 'lazy' }}"{% if include.zoomable and include.url == nil %} data-zoomable{% endif %}{% if include.max_height %} style="max-height: {{ include.max_height }};"{% endif %}>{% if include.url %}</a>{% endif %}
   {% if include.caption %}<figcaption class="caption">{{ include.caption }}</figcaption>{% endif %}
 </figure>

@@ -38,6 +38,7 @@ layout: default
         {% if page.github %}<a class="button" href="{{ page.github }}" target="_blank">💻 GitHub</a>{% endif %}
         {% if page.arxiv %}<a class="button" href="{{ page.arxiv }}" target="_blank">📝 arXiv</a>{% endif %}
         {% if page.arxiv2 %}<a class="button" href="{{ page.arxiv2 }}" target="_blank">📝 arXiv 2</a>{% endif %}
+        {% if page.website %}<a class="button" href="{{ page.website }}" target="_blank">🔗 Website</a>{% endif %}
       </p>
     </header>
 
@@ -45,7 +46,7 @@ layout: default
     <hr>
     <section class="project-abstract">
       <h2>Abstract</h2>
-      <p>{{ page.abstract }}</p>
+      {{ page.abstract | markdownify }}
     </section>
     {% endif %}
 
